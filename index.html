@@ -23,6 +23,7 @@
     --line: #e2dccd;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -31,7 +32,8 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   .mono { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; letter-spacing: 0.04em; }
 
   /* Hero */
@@ -47,9 +49,12 @@
   }
   header::before { inset: 40px -40px auto -40px; height: 70%; }
   header::after { left: 50%; top: 40px; bottom: 0; border-width: 0 0 0 2px; }
-  nav { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  nav { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; gap: 12px; }
   .logo { font-family: Fraunces, serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
   .logo span { color: var(--ball); }
+  .navlinks { display: flex; gap: 18px; font-size: .95rem; }
+  .navlinks a { text-decoration: none; opacity: .85; }
+  .navlinks a:hover { opacity: 1; color: var(--ball); }
   .hero { position: relative; z-index: 1; margin-top: 72px; }
   .badge {
     display: inline-block; background: var(--ball); color: var(--court);
@@ -64,15 +69,19 @@
   .lede { font-size: 1.15rem; max-width: 560px; color: rgba(247,243,234,0.85); }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
   .btn {
-    display: inline-block; padding: 13px 22px; border-radius: 10px;
+    display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 10px;
     font-weight: 600; text-decoration: none; transition: transform .15s;
   }
   .btn:hover { transform: translateY(-2px); }
   .btn-primary { background: var(--ball); color: var(--court); }
   .btn-ghost { border: 1.5px solid rgba(247,243,234,0.4); color: #f7f3ea; }
+  .btn-dark { background: var(--ink); color: #f7f3ea; }
+  .btn-court { background: var(--court); color: #f7f3ea; }
+  .softlink { display: inline-block; margin-top: 18px; font-size: .95rem; color: rgba(247,243,234,.75); text-decoration: underline; text-underline-offset: 3px; }
+  .softlink:hover { color: var(--ball); }
   .ball {
     position: absolute; right: 6%; top: 120px; width: 120px; height: 120px;
-    border-radius: 50%; background: var(--ball); z-index: 1;
+    border-radius: 50%; background: var(--ball); z-index: 1; overflow: hidden;
     box-shadow: inset -12px -12px 0 rgba(0,0,0,0.08);
   }
   .ball::before, .ball::after {
@@ -81,7 +90,6 @@
   }
   .ball::before { left: -78px; }
   .ball::after { left: 78px; }
-  .ball { overflow: hidden; }
 
   /* Sections */
   section { padding: 80px 0 0; }
@@ -90,15 +98,37 @@
     font-family: Fraunces, serif; font-weight: 700;
     font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 8px 0 12px;
   }
-  .sub { color: var(--muted); max-width: 600px; }
+  .sub { color: var(--muted); max-width: 620px; }
+  .sechead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .addlink { color: var(--court); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--ball); padding-bottom: 2px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+  /* Wall cards (rendered by card.js) */
+  .masonry { columns: 3 290px; column-gap: 18px; margin-top: 32px; }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; break-inside: avoid; margin-bottom: 18px;
   }
-  .card .icon { font-size: 1.6rem; }
-  .card h3 { font-size: 1.1rem; margin: 10px 0 6px; }
-  .card p { color: var(--muted); font-size: 0.95rem; }
+  .card .media { display: grid; gap: 2px; background: #000; }
+  .card .media.multi { grid-template-columns: 1fr 1fr; }
+  .card .media img, .card .media video { width: 100%; max-height: 440px; object-fit: cover; background: #000; }
+  .card .media.multi img { aspect-ratio: 1; height: 100%; }
+  .card .body { padding: 20px 22px 20px; display: grid; gap: 10px; }
+  .card .words { font-size: 1.02rem; line-height: 1.65; white-space: pre-wrap; }
+  .card .who { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .card .name { font-family: Fraunces, serif; font-weight: 700; font-size: 1.1rem; }
+  .card .meta { color: var(--muted); font-size: .88rem; }
+  .card h4 { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--amber); font-family: "JetBrains Mono", monospace; font-weight: 500; }
+  .card p { white-space: pre-wrap; }
+  .card .link a { color: var(--court); font-weight: 600; }
+  .pill { display: none; }
+  .wallnote { text-align: center; color: var(--muted); padding: 36px 0 8px; }
+
+  /* Features */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .feat .icon { font-size: 1.6rem; }
+  .feat h3 { font-size: 1.1rem; margin: 10px 0 6px; }
+  .feat p { color: var(--muted); font-size: 0.95rem; }
   .tag { display: inline-block; margin-top: 12px; color: var(--court); background: #e9f0d0; padding: 2px 8px; border-radius: 6px; }
 
   /* Changelog */
@@ -112,16 +142,16 @@
   .entry .ver { color: var(--court); font-weight: 600; }
   .entry p { color: var(--muted); }
 
-  /* Contribute */
-  .contribute {
-    margin-top: 80px; background: var(--amber); color: #2a1a05;
-    border-radius: 20px; padding: 48px 32px; text-align: center;
+  /* Rally block */
+  .rally {
+    margin-top: 88px; background: var(--court); color: #f7f3ea;
+    border-radius: 20px; padding: 52px 32px; text-align: center; position: relative; overflow: hidden;
   }
-  .contribute h2 { margin-top: 0; }
-  .contribute p { max-width: 520px; margin: 0 auto 24px; }
-  .prompts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
-  .prompts span { background: rgba(255,255,255,0.5); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; }
-  .btn-dark { background: var(--ink); color: #f7f3ea; }
+  .rally::before { content: ""; position: absolute; inset: 18px; border: 2px solid rgba(247,243,234,.14); border-radius: 12px; pointer-events: none; }
+  .rally h2 { margin-top: 6px; }
+  .rally p { max-width: 520px; margin: 0 auto 26px; color: rgba(247,243,234,.8); }
+  .rally .cta { justify-content: center; margin-top: 0; }
+  .rally .softlink { margin-top: 22px; }
 
   footer { padding: 56px 0 40px; color: var(--muted); text-align: center; font-size: 0.9rem; }
 
@@ -131,7 +161,9 @@
     .ball::before { left: -47px; } .ball::after { left: 47px; }
     header { padding-bottom: 64px; }
     .hero { margin-top: 96px; }
-    .contribute { padding: 36px 20px; }
+    .navlinks { gap: 12px; font-size: .88rem; }
+    .cta .btn { flex: 1 1 100%; justify-content: center; }
+    .rally { padding: 40px 20px; }
   }
 </style>
 </head>
@@ -141,7 +173,11 @@
   <div class="wrap">
     <nav>
       <a class="logo" href="/">get<span>naroo</span></a>
-      <span class="mono">v5.0 · GA</span>
+      <div class="navlinks">
+        <a href="#wall">Wall</a>
+        <a href="#features">Release notes</a>
+        <a href="/share">Add a memory</a>
+      </div>
     </nav>
     <div class="ball" aria-hidden="true"></div>
     <div class="hero">
@@ -149,45 +185,59 @@
       <h1>Naroo v5.0 is<br><em>now generally available.</em></h1>
       <p class="lede">Fifty years in production. Built products, built teams, built people. Still shipping, still serving aces, still knows the best beer on the menu.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="/share">Add your memory</a>
-        <a class="btn btn-ghost" href="#features">See what's in this release</a>
+        <a class="btn btn-primary wa" data-msg="Hey Naroo! Up for a game of tennis this week? 🎾" href="#">🎾 Play tennis with Naroo</a>
+        <a class="btn btn-ghost wa" data-msg="Hey Naroo! Would love to grab some time with you. When works? ☕" href="#">☕ Grab time with Naroo</a>
       </div>
+      <a class="softlink" href="#wall">Read what everyone wrote for his 50th ↓</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
+  <section id="wall">
+    <div class="sechead">
+      <div>
+        <span class="eyebrow mono">CONTRIBUTORS · NAROO 5.0</span>
+        <h2>The people who built Naroo v5.0</h2>
+        <p class="sub" id="wallsub">Colleagues, mentees, doubles partners and drinking buddies, in their own words.</p>
+      </div>
+      <a class="addlink" href="/share">+ Add yours</a>
+    </div>
+    <div class="masonry" id="cards"></div>
+    <p class="wallnote" id="wallnote" hidden></p>
+  </section>
+
   <section id="features">
     <span class="eyebrow mono">WHAT'S IN THIS RELEASE</span>
     <h2>Features everyone keeps mentioning</h2>
     <p class="sub">Compiled from years of user feedback by the people lucky enough to work, play and drink with him.</p>
     <div class="grid">
-      <div class="card">
+      <div class="feat">
         <div class="icon">🧭</div>
         <h3>Product leadership</h3>
         <p>Finds the real problem behind the requested feature, and makes the roadmap make sense to everyone in the room.</p>
         <span class="tag mono">core</span>
       </div>
-      <div class="card">
+      <div class="feat">
         <div class="icon">🌱</div>
         <h3>Mentorship at scale</h3>
         <p>A long list of people who are better at what they do because Naroo took the time. This site is partly theirs.</p>
         <span class="tag mono">most loved</span>
       </div>
-      <div class="card">
+      <div class="feat">
         <div class="icon">🎾</div>
         <h3>Tennis</h3>
         <p>Competitive on court, gracious at the net. Will absolutely want a rematch.</p>
         <span class="tag mono">always on</span>
       </div>
-      <div class="card">
+      <div class="feat">
         <div class="icon">🍺</div>
         <h3>Beer</h3>
         <p>Post-match debriefs, product debates and big decisions, best held over a good pint.</p>
         <span class="tag mono">after hours</span>
       </div>
-      <div class="card">
+      <div class="feat">
         <div class="icon">🛠️</div>
         <h3>Builder mode</h3>
         <p>Can't see a problem without sketching a fix. Still building, at 50.</p>
@@ -199,26 +249,24 @@
   <section id="changelog">
     <span class="eyebrow mono">CHANGELOG</span>
     <h2>Version history</h2>
-    <p class="sub">Five major releases so far. Full notes coming soon, written by the people who were there.</p>
     <div class="log">
       <div class="entry"><span class="ver mono">v1.0</span><p>Initial release. Early signs of curiosity and opinions.</p></div>
       <div class="entry"><span class="ver mono">v2.0</span><p>Discovers tennis, building things, and arguing about both.</p></div>
       <div class="entry"><span class="ver mono">v3.0</span><p>Enters product. Begins shipping.</p></div>
       <div class="entry"><span class="ver mono">v4.0</span><p>Leads teams. Starts growing other people's careers as well as products.</p></div>
-      <div class="entry now"><span class="ver mono">v5.0 · current</span><p>Generally available. Now with blog support coming soon.</p></div>
+      <div class="entry now"><span class="ver mono">v5.0 · current</span><p>Generally available. Now accepting tennis challenges.</p></div>
     </div>
   </section>
 
-  <div class="contribute" id="contribute">
-    <span class="mono">CALL FOR CONTRIBUTIONS</span>
-    <h2>Worked with Naroo? Played him? Owe him a beer?</h2>
-    <p>Send a short video, a photo or a few lines. Everything goes on his wall for his 50th.</p>
-    <div class="prompts">
-      <span>A memory with him</span>
-      <span>Something he taught you</span>
-      <span>A wish for his next decade</span>
+  <div class="rally">
+    <span class="mono" style="color:var(--ball)">NOW ACCEPTING CHALLENGES</span>
+    <h2>Your serve.</h2>
+    <p>A match, a beer, a product debate or just a catch-up. Naroo's always up for it.</p>
+    <div class="cta">
+      <a class="btn btn-primary wa" data-msg="Hey Naroo! Up for a game of tennis this week? 🎾" href="#">🎾 Play tennis</a>
+      <a class="btn btn-ghost wa" data-msg="Hey Naroo! Would love to grab some time with you. When works? ☕" href="#">☕ Grab time</a>
     </div>
-    <a class="btn btn-dark" href="/share">Share your memory →</a>
+    <a class="softlink" href="/share">Or add a memory to his wall</a>
   </div>
 
 </main>
@@ -227,5 +275,46 @@
   <div class="wrap">Made with love by Naroo's friends, mentees and doubles partners · getnaroo.com</div>
 </footer>
 
+<script src="/config.js"></script>
+<script src="/card.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  const C = window.NAROO || {};
+
+  // WhatsApp buttons: hidden until a number is set in config.js
+  const num = String(C.WHATSAPP || "").replace(/\D/g, "");
+  document.querySelectorAll("a.wa").forEach(a => {
+    if (!num) { a.hidden = true; return; }
+    a.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(a.dataset.msg || "");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  // The wall, inline
+  const box = document.getElementById("cards");
+  const note = document.getElementById("wallnote");
+  const show = msg => { note.innerHTML = msg; note.hidden = false; };
+
+  if (!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase && window.NarooCard)) {
+    show('The wall is resting. <a class="addlink" href="/share">Add a memory</a>');
+    return;
+  }
+  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+  const pub = p => sb.storage.from(C.BUCKET).getPublicUrl(p).data.publicUrl;
+
+  sb.from("memories")
+    .select("id,name,relation,how_known,year_met,moment,taught,wish,video_link,media,featured,created_at")
+    .order("featured", { ascending: false })
+    .order("created_at", { ascending: true })
+    .then(({ data, error }) => {
+      if (error || !data) { show("The wall is taking a nap. Check back in a few minutes."); return; }
+      if (!data.length) { show('No cards yet. <a class="addlink" href="/share">Be the first</a>'); return; }
+      box.innerHTML = data.map(m => NarooCard.renderCard(m, (m.media || []).map(x => ({ kind: x.kind, url: pub(x.path) })))).join("");
+      document.getElementById("wallsub").textContent =
+        `${data.length} notes from colleagues, mentees, doubles partners and drinking buddies, in their own words.`;
+    })
+    .catch(() => show("The wall is taking a nap. Check back in a few minutes."));
+})();
+</script>
 </body>
 </html>

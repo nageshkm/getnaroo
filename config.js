@@ -9,4 +9,7 @@ window.NAROO = {
   REVEAL_AT: "2026-11-16T00:00:00+05:30",
   MAX_VIDEO_MB: 50,
   MAX_FILES: 6,
+  // Naroo's WhatsApp number with country code, digits only (e.g. "919812345678").
+  // The tennis / grab-time buttons stay hidden while this is empty.
+  WHATSAPP: "",
 };
